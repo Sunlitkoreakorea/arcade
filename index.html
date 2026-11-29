@@ -219,6 +219,14 @@ const GAMES = [
     how: ['기물을 누르면 갈 수 있는 칸이 표시돼요. 가고 싶은 칸을 누르면 이동해요.', '판을 끌어서 돌리고 휠·핀치로 확대해요. 버튼으로 백·흑·위·옆 시점을 바꿔요.', '막히면 힌트, 실수했다면 무르기. 난이도와 색깔은 새 게임에서 골라요.'],
     url: BASE + 'chess-3d/', repo: 'https://github.com/Sunlitkoreakorea/chess-3d', art: artChess,
   },
+  {
+    id: 'blind-mansion', emoji: '🕯️', name: '눈먼 자들의 저택', sub: '1인칭 공포 탈출 / 팬게임 / 1명',
+    tagline: '안내원에게 물어 출구가 있는 층을 찾아 나가는 1인칭 공포 게임',
+    blurb: '웹소설 「괴담에 떨어져도 출근을 해야 하는구나」 속 괴담을 바탕으로 팬이 만든 비공식 게임이에요. 무료 관람 한 시간이 지나면 거미 같은 안내원이 요금을 받으러 와요. 양초로 안내원을 속이고, 예/아니오 질문으로 출구가 있는 층을 좁혀 가요.',
+    inputs: ['🖱️ 마우스', '⌨️ 키보드', '🎧 이어폰 추천'], players: '1명 (PC 전용)',
+    how: ['화면을 한 번 누르면 마우스로 둘러봐요. WASD로 걷고 Shift로 뛰어요.', 'E로 가방과 서랍을 뒤지고, 지하 1층 라운지에서 양초를 만들어 F로 켜요.', '고개 숙인 안내원에게 말을 걸어 출구 층을 물어요. M 지도, Q 렌즈, R 수리.'],
+    url: BASE + 'blind-mansion/', repo: 'https://github.com/Sunlitkoreakorea/blind-mansion', art: artMansion,
+  },
 ];
 
 /* ===== 그림 (SVG) ===== */
@@ -328,6 +336,47 @@ function artChess() {
   ${sq}
   ${pawn(150, 118, 0.9, B, BE)}${pawn(248, 126, 0.95, B, BE)}${king(206, 150, 1.0, B, BE)}
   ${pawn(112, 190, 1.2, W, WE)}${pawn(300, 196, 1.25, W, WE)}${king(196, 232, 1.45, W, WE)}
+  </svg>`;
+}
+
+function artMansion() {
+  // 원근 복도, 벽등, 무릎이 솟은 거미 안내원과 여덟 개의 눈, 앞쪽 촛불
+  let tiles = '';
+  const fy = (k) => 150 + 90 * Math.pow(k / 6, 1.6), fx = (y, f) => 200 + (f - 3) * (40 + (y - 150) * 1.55);
+  for (let r = 0; r < 6; r++) for (let f = 0; f < 6; f++) {
+    const y0 = fy(r), y1 = fy(r + 1);
+    tiles += `<polygon points="${fx(y0, f).toFixed(1)},${y0.toFixed(1)} ${fx(y0, f + 1).toFixed(1)},${y0.toFixed(1)} ${fx(y1, f + 1).toFixed(1)},${y1.toFixed(1)} ${fx(y1, f).toFixed(1)},${y1.toFixed(1)}" fill="${(r + f) % 2 ? '#2a1e14' : '#7d6a4c'}"/>`;
+  }
+  const knees = [[118, 52, 96, 214], [146, 40, 132, 226], [254, 40, 268, 226], [282, 52, 304, 214], [172, 62, 160, 196], [228, 62, 240, 196]];
+  let legs = '';
+  for (const [kx, ky, fxp, fyp] of knees) legs += `<polyline points="${kx > 200 ? 214 : 186},112 ${kx},${ky} ${fxp},${fyp}" fill="none" stroke="#b9b3a4" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${kx}" cy="${ky}" r="3.4" fill="#c9a25a"/>`;
+  const eyes = [[192, 100, 4.4], [208, 100, 4.4], [183, 97, 3], [217, 97, 3], [195, 92, 2.2], [205, 92, 2.2], [187, 91, 1.8], [213, 91, 1.8]];
+  return `<svg viewBox="0 0 400 240" role="img" aria-label="어두운 저택 복도에 선 거미 모양 안내원 그림" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="mb" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#3a2a17"/><stop offset="1" stop-color="#0b0704"/></radialGradient>
+  <radialGradient id="mg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffdc7a"/><stop offset=".4" stop-color="rgba(255,176,64,.55)"/><stop offset="1" stop-color="rgba(255,150,40,0)"/></radialGradient>
+  <filter id="mblur"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
+  <rect width="400" height="240" fill="url(#mb)"/>
+  <polygon points="0,0 150,70 150,150 0,240" fill="#2b1f12"/><polygon points="400,0 250,70 250,150 400,240" fill="#25190f"/>
+  <polygon points="150,70 250,70 250,150 150,150" fill="#120c07"/>
+  <rect x="184" y="96" width="32" height="54" fill="#3a2a18"/><rect x="188" y="100" width="24" height="50" fill="#5a4220" opacity=".55"/>
+  ${tiles}
+  <g stroke="#6b5226" stroke-width="1.2" opacity=".6"><line x1="0" y1="168" x2="150" y2="132"/><line x1="400" y1="168" x2="250" y2="132"/></g>
+  <circle cx="70" cy="98" r="26" fill="url(#mg)"/><circle cx="70" cy="98" r="4" fill="#ffd27a"/>
+  <circle cx="330" cy="98" r="26" fill="url(#mg)"/><circle cx="330" cy="98" r="4" fill="#ffd27a"/>
+  ${legs}
+  <polyline points="188,118 170,92 150,70" fill="none" stroke="#c7c1b0" stroke-width="2" stroke-linejoin="round"/>
+  <polyline points="212,118 230,92 250,70" fill="none" stroke="#c7c1b0" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="150" cy="70" r="2" fill="#8a1a10"/><circle cx="250" cy="70" r="2" fill="#8a1a10"/>
+  <ellipse cx="200" cy="136" rx="22" ry="18" fill="#2a231b"/><ellipse cx="200" cy="136" rx="22" ry="18" fill="none" stroke="#a07a36" stroke-width="1.4"/>
+  <g stroke="#86652f" stroke-width="1.2"><line x1="181" y1="130" x2="219" y2="130"/><line x1="180" y1="138" x2="220" y2="138"/><line x1="183" y1="146" x2="217" y2="146"/></g>
+  <ellipse cx="200" cy="114" rx="20" ry="14" fill="#3a3229"/><ellipse cx="200" cy="114" rx="20" ry="14" fill="none" stroke="#b88e42" stroke-width="1.2"/>
+  <path d="M193 122 q-2 9 2 15" fill="none" stroke="#b88e42" stroke-width="2"/><path d="M207 122 q2 9 -2 15" fill="none" stroke="#b88e42" stroke-width="2"/>
+  <circle cx="200" cy="97" r="22" fill="url(#mg)" opacity=".75"/>
+  <g filter="url(#mblur)">${eyes.map(([x, y, r]) => `<circle cx="${x}" cy="${y + 10}" r="${r + 1.6}" fill="#ffb040" opacity=".7"/>`).join('')}</g>
+  ${eyes.map(([x, y, r]) => `<circle cx="${x}" cy="${y + 10}" r="${r}" fill="#ffe7a6"/>`).join('')}
+  <g transform="translate(58 214)"><ellipse cx="0" cy="8" rx="20" ry="5" fill="rgba(0,0,0,.4)"/><rect x="-7" y="-26" width="14" height="32" rx="2" fill="#efe2c4"/><path d="M-7 -26 q3 6 0 10 v-10z" fill="#d8c8a2"/><line x1="0" y1="-26" x2="0" y2="-31" stroke="#333" stroke-width="1.2"/>
+  <circle cx="0" cy="-38" r="14" fill="url(#mg)"/><path d="M0 -46 C5 -40 4 -33 0 -31 C-4 -33 -5 -40 0 -46Z" fill="#c9a0ff"/></g>
+  <g fill="#7a0d08" opacity=".85"><circle cx="318" cy="208" r="5"/><circle cx="330" cy="214" r="2.4"/><circle cx="306" cy="218" r="1.8"/><circle cx="324" cy="199" r="1.5"/></g>
   </svg>`;
 }
 
