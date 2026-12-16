@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>미니게임 오락실 — 볼링, 다트, 손 테니스, 3D 체스, 눈먼 자들의 저택</title>
-<meta name="description" content="설치 없이 브라우저에서 바로 하는 3D 미니게임 모음. 기숙사 볼링, 기숙사 다트, 웹캠 손동작으로 치는 손 테니스, AI와 두는 3D 체스, 1인칭 공포 탈출 팬게임 눈먼 자들의 저택을 한 곳에서 골라 즐겨요.">
+<title>미니게임 오락실 — 볼링, 다트, 손 테니스, 3D 체스, 눈먼 자들의 저택, 라이어 게임, 마피아</title>
+<meta name="description" content="설치 없이 브라우저에서 바로 하는 3D 미니게임 모음. 기숙사 볼링, 기숙사 다트, 웹캠 손동작으로 치는 손 테니스, AI와 두는 3D 체스, 1인칭 공포 탈출 팬게임 눈먼 자들의 저택, 친구들과 실시간으로 하는 라이어 게임과 마피아를 한 곳에서 골라 즐겨요.">
 <link rel="canonical" href="https://sunlitkoreakorea.github.io/arcade/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="미니게임 오락실">
-<meta property="og:description" content="기숙사 볼링, 기숙사 다트, 손 테니스, 3D 체스, 눈먼 자들의 저택: 브라우저에서 바로 하는 3D 미니게임 모음">
+<meta property="og:description" content="기숙사 볼링, 기숙사 다트, 손 테니스, 3D 체스, 눈먼 자들의 저택, 라이어 게임, 마피아: 브라우저에서 바로 하는 미니게임 모음">
 <meta property="og:url" content="https://sunlitkoreakorea.github.io/arcade/">
 <meta name="theme-color" content="#cfe9f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2238'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23d8f23a'/%3E%3Cpath d='M17 24c9 4 9 12 0 16M47 24c-9 4-9 12 0 16' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
@@ -155,6 +155,8 @@ a { color: inherit; }
       <li><a href="https://sunlitkoreakorea.github.io/dorm-darts/">기숙사 다트</a></li>
       <li><a href="https://sunlitkoreakorea.github.io/hand-tennis/">손 테니스</a></li>
       <li><a href="https://sunlitkoreakorea.github.io/chess-3d/">3D 체스</a></li>
+      <li><a href="https://sunlitkoreakorea.github.io/liar-game/">라이어 게임</a></li>
+      <li><a href="https://sunlitkoreakorea.github.io/mafia-game/">마피아</a></li>
     </ul>
   </noscript>
 
@@ -226,6 +228,22 @@ const GAMES = [
     inputs: ['🖱️ 마우스', '⌨️ 키보드', '🎧 이어폰 추천'], players: '1명 (PC 전용)',
     how: ['화면을 한 번 누르면 마우스로 둘러봐요. WASD로 걷고 Shift로 뛰어요.', 'E로 가방과 서랍을 뒤지고, 지하 1층 라운지에서 양초를 만들어 F로 켜요.', '고개 숙인 안내원에게 말을 걸어 출구 층을 물어요. M 지도, Q 렌즈, R 수리.'],
     url: BASE + 'blind-mansion/', repo: 'https://github.com/Sunlitkoreakorea/blind-mansion', art: artMansion,
+  },
+  {
+    id: 'liar-game', emoji: '🃏', name: '라이어 게임', sub: '친구들과 실시간 / 3~12명',
+    tagline: '한 명만 제시어를 모르는 눈치 게임',
+    blurb: '방을 만들고 링크를 보내면 친구들이 각자 폰으로 들어와요. 라이어만 제시어를 모르고, 돌아가며 한마디씩 설명한 뒤 투표로 라이어를 찾아요. 바보 모드에선 라이어가 비슷한 다른 단어를 받아서 자기가 라이어인 줄 몰라요.',
+    inputs: ['👆 터치', '🖱️ 마우스', '🌐 온라인 멀티'], players: '3~12명',
+    how: ['방 만들기를 누르고 초대 링크를 보내요. 다 모이면 방장이 시작해요.', '카드를 길게 눌러야 제시어가 보여요. 내 차례가 오면 한마디로 설명해요.', '라이어로 지목돼도 제시어를 맞히면 라이어가 이겨요.'],
+    url: BASE + 'liar-game/', repo: 'https://github.com/Sunlitkoreakorea/liar-game', art: artLiar,
+  },
+  {
+    id: 'mafia-game', emoji: '🌙', name: '마피아', sub: '친구들과 실시간 / 4~15명',
+    tagline: '밤에는 몰래 고르고 낮에는 토론하는 마피아',
+    blurb: '각자 폰으로 직업을 받아요. 밤이 되면 마피아는 한 명을 노리고, 의사는 한 명을 살리고, 경찰은 한 명을 조사해요. 낮에는 채팅으로 토론하고 투표로 한 명을 처형해요. 마피아끼리만 보이는 밤 채팅이 있어요.',
+    inputs: ['👆 터치', '🖱️ 마우스', '🌐 온라인 멀티'], players: '4~15명',
+    how: ['방장이 마피아 수, 경찰과 의사, 밤과 낮과 투표 시간을 정하고 시작해요.', '직업 카드는 길게 눌러야 보여요. 밤에는 사람 하나만 누르면 돼요.', '마피아를 모두 잡으면 시민 승리, 마피아 수가 나머지와 같아지면 마피아 승리.'],
+    url: BASE + 'mafia-game/', repo: 'https://github.com/Sunlitkoreakorea/mafia-game', art: artMafia,
   },
 ];
 
@@ -377,6 +395,49 @@ function artMansion() {
   <g transform="translate(58 214)"><ellipse cx="0" cy="8" rx="20" ry="5" fill="rgba(0,0,0,.4)"/><rect x="-7" y="-26" width="14" height="32" rx="2" fill="#efe2c4"/><path d="M-7 -26 q3 6 0 10 v-10z" fill="#d8c8a2"/><line x1="0" y1="-26" x2="0" y2="-31" stroke="#333" stroke-width="1.2"/>
   <circle cx="0" cy="-38" r="14" fill="url(#mg)"/><path d="M0 -46 C5 -40 4 -33 0 -31 C-4 -33 -5 -40 0 -46Z" fill="#c9a0ff"/></g>
   <g fill="#7a0d08" opacity=".85"><circle cx="318" cy="208" r="5"/><circle cx="330" cy="214" r="2.4"/><circle cx="306" cy="218" r="1.8"/><circle cx="324" cy="199" r="1.5"/></g>
+  </svg>`;
+}
+
+function artLiar() {
+  // 바닥에 펼친 카드 다섯 장, 가운데 한 장만 빨갛다
+  let cards = '';
+  const n = 5;
+  for (let i = 0; i < n; i++) {
+    const a = (i - (n - 1) / 2) * 14, red = i === 2;
+    cards += `<g transform="rotate(${a} 200 300)"><rect x="166" y="70" width="68" height="104" rx="8" fill="rgba(0,0,0,.18)" transform="translate(3 5)"/>
+      <rect x="166" y="70" width="68" height="104" rx="8" fill="${red ? '#d22f1c' : '#151515'}"/>
+      ${red ? '<circle cx="200" cy="122" r="16" fill="none" stroke="#efebe2" stroke-width="5"/><circle cx="200" cy="122" r="5" fill="#efebe2"/>'
+            : '<rect x="173" y="77" width="54" height="90" rx="5" fill="url(#lstripe)"/>'}</g>`;
+  }
+  return `<svg viewBox="0 0 400 240" role="img" aria-label="펼쳐 놓은 카드 다섯 장 중 가운데만 빨간 카드 그림" xmlns="http://www.w3.org/2000/svg">
+  <defs><pattern id="lstripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#1d1d1d"/><rect width="4" height="8" fill="#262626"/></pattern></defs>
+  <rect width="400" height="240" fill="#efebe2"/>
+  <ellipse cx="200" cy="214" rx="150" ry="14" fill="rgba(0,0,0,.08)"/>
+  ${cards}
+  </svg>`;
+}
+
+function artMafia() {
+  // 달 뜬 밤 동네, 창 하나만 붉다
+  let stars = '';
+  [[40, 30], [92, 58], [140, 22], [228, 40], [262, 18], [330, 64], [360, 26], [70, 90], [180, 70]].forEach(([x, y], i) => { stars += `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.2 : 1.8}" fill="#c9d1e0" opacity="${i % 2 ? .5 : .85}"/>`; });
+  const houses = [[10, 150, 70, 90], [86, 128, 60, 112], [152, 160, 76, 80], [234, 118, 58, 122], [298, 146, 92, 94]];
+  let hs = '';
+  houses.forEach(([x, y, w, h], i) => {
+    hs += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#05060a"/><polygon points="${x - 4},${y} ${x + w / 2},${y - 22} ${x + w + 4},${y}" fill="#05060a"/>`;
+    const wins = [[x + 12, y + 18], [x + w - 26, y + 18], [x + 12, y + 50]];
+    wins.forEach(([wx, wy], j) => {
+      const red = i === 3 && j === 1, lit = red || (i + j) % 3 === 0;
+      if (wy + 16 < y + h) hs += `<rect x="${wx}" y="${wy}" width="14" height="16" fill="${red ? '#e5484d' : lit ? '#d8b86a' : '#141822'}"${red ? ' filter="url(#mglow)"' : ''}/>`;
+    });
+  });
+  return `<svg viewBox="0 0 400 240" role="img" aria-label="달 뜬 밤 동네에서 창 하나만 붉게 빛나는 그림" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0e13"/><stop offset="1" stop-color="#1b2130"/></linearGradient>
+  <filter id="mglow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect width="400" height="240" fill="url(#msky)"/>
+  ${stars}
+  <circle cx="318" cy="58" r="26" fill="#e9e3cf"/><circle cx="330" cy="50" r="24" fill="#10131b"/>
+  ${hs}
   </svg>`;
 }
 
