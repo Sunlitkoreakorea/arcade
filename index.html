@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>미니게임 오락실 — 볼링, 다트, 손 테니스, 3D 체스, 눈먼 자들의 저택, 라이어 게임, 마피아</title>
+<title>미니게임 오락실 — 볼링, 다트, 손 테니스, 3D 체스, 눈먼 자들의 저택, 라이어 게임, 마피아, 당구</title>
 <meta name="description" content="설치 없이 브라우저에서 바로 하는 3D 미니게임 모음. 기숙사 볼링, 기숙사 다트, 웹캠 손동작으로 치는 손 테니스, AI와 두는 3D 체스, 1인칭 공포 탈출 팬게임 눈먼 자들의 저택, 친구들과 실시간으로 하는 라이어 게임과 마피아를 한 곳에서 골라 즐겨요.">
 <link rel="canonical" href="https://sunlitkoreakorea.github.io/arcade/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="미니게임 오락실">
-<meta property="og:description" content="기숙사 볼링, 기숙사 다트, 손 테니스, 3D 체스, 눈먼 자들의 저택, 라이어 게임, 마피아: 브라우저에서 바로 하는 미니게임 모음">
+<meta property="og:description" content="기숙사 볼링, 기숙사 다트, 손 테니스, 3D 체스, 눈먼 자들의 저택, 라이어 게임, 마피아, 당구: 브라우저에서 바로 하는 미니게임 모음">
 <meta property="og:url" content="https://sunlitkoreakorea.github.io/arcade/">
 <meta name="theme-color" content="#cfe9f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2238'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23d8f23a'/%3E%3Cpath d='M17 24c9 4 9 12 0 16M47 24c-9 4-9 12 0 16' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
@@ -20,7 +20,8 @@
 {"@type":"ListItem","position":1,"name":"기숙사 볼링","url":"https://sunlitkoreakorea.github.io/dorm-bowling/"},
 {"@type":"ListItem","position":2,"name":"기숙사 다트","url":"https://sunlitkoreakorea.github.io/dorm-darts/"},
 {"@type":"ListItem","position":3,"name":"손 테니스","url":"https://sunlitkoreakorea.github.io/hand-tennis/"},
-{"@type":"ListItem","position":4,"name":"3D 체스","url":"https://sunlitkoreakorea.github.io/chess-3d/"}]}
+{"@type":"ListItem","position":4,"name":"3D 체스","url":"https://sunlitkoreakorea.github.io/chess-3d/"},
+{"@type":"ListItem","position":5,"name":"당구","url":"https://sunlitkoreakorea.github.io/billiards/"}]}
 </script>
 <style>
 :root {
@@ -157,6 +158,7 @@ a { color: inherit; }
       <li><a href="https://sunlitkoreakorea.github.io/chess-3d/">3D 체스</a></li>
       <li><a href="https://sunlitkoreakorea.github.io/liar-game/">라이어 게임</a></li>
       <li><a href="https://sunlitkoreakorea.github.io/mafia-game/">마피아</a></li>
+      <li><a href="https://sunlitkoreakorea.github.io/billiards/">당구</a></li>
     </ul>
   </noscript>
 
@@ -244,6 +246,14 @@ const GAMES = [
     inputs: ['👆 터치', '🖱️ 마우스', '🌐 온라인 멀티'], players: '4~15명',
     how: ['방장이 마피아 수, 경찰과 의사, 밤과 낮과 투표 시간을 정하고 시작해요.', '직업 카드는 길게 눌러야 보여요. 밤에는 사람 하나만 누르면 돼요.', '마피아를 모두 잡으면 시민 승리, 마피아 수가 나머지와 같아지면 마피아 승리.'],
     url: BASE + 'mafia-game/', repo: 'https://github.com/Sunlitkoreakorea/mafia-game', art: artMafia,
+  },
+  {
+    id: 'billiards', emoji: '🎱', name: '당구', sub: '4구와 3쿠션 / AI 대전 / 1~2명',
+    tagline: '큐 뒤 눈높이에서 직접 겨눠 치는 3D 당구',
+    blurb: '밀어치기, 끌어치기, 옆 회전, 찍어치기까지 실제 치수로 계산해요. 예상 경로는 튜토리얼에서만 보여요. AI를 이기면 코인을 받아 큐 상점에서 새 큐를 살 수 있어요.',
+    inputs: ['🖱️ 마우스', '👆 터치', '⌨️ 키보드'], players: '1~2명 (vs AI)',
+    how: ['화면을 끌어 겨누고, 왼쪽 아래 공 그림에서 당점을 찍어요.', '오른쪽 큐를 당겼다 놓으면 당긴 만큼 세게 쳐요. 키보드는 스페이스를 눌렀다 떼기.', '일어서서 보기를 누르고 있는 동안 테이블 전체가 보여요.'],
+    url: BASE + 'billiards/', repo: 'https://github.com/Sunlitkoreakorea/billiards', art: artBilliards,
   },
 ];
 
@@ -417,6 +427,19 @@ function artLiar() {
   </svg>`;
 }
 
+function artBilliards() {
+  const ball = (x, y, r, id) => `<ellipse cx="${x}" cy="${y + r * 0.92}" rx="${r * 1.15}" ry="${r * 0.28}" fill="rgba(0,0,0,.4)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})"/><ellipse cx="${x - r * 0.25}" cy="${y - r * 0.5}" rx="${r * 0.26}" ry="${r * 0.13}" fill="#fff" opacity=".85"/>`;
+  const grad = (id, a, b, c) => `<radialGradient id="${id}" cx=".4" cy=".28" r=".8"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+  return `<svg viewBox="0 0 400 240" role="img" aria-label="큐 뒤에서 바라본 당구대와 공 그림" xmlns="http://www.w3.org/2000/svg">
+  <defs>${grad('blw', '#fffdf5', '#ece5d3', '#8f8878')}${grad('bly', '#ffe48a', '#efb21a', '#8a5c00')}${grad('blr', '#ff7a70', '#bd1420', '#4d0408')}
+  <linearGradient id="blt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b57a5"/><stop offset="1" stop-color="#2f74cf"/></linearGradient>
+  <linearGradient id="blc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b98d50"/><stop offset=".4" stop-color="#f3dfb4"/><stop offset="1" stop-color="#a87a40"/></linearGradient>
+  <radialGradient id="bll" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#8a5428"/><stop offset="1" stop-color="#1a0f0a"/></radialGradient></defs>
+  <rect width="400" height="240" fill="url(#bll)"/>
+  <polygon points="104,84 296,84 480,240 -80,240" fill="#5b2c18"/><polygon points="112,88 288,88 446,240 -46,240" fill="#123c78"/><polygon points="118,96 282,96 420,240 -20,240" fill="url(#blt)"/>
+  ${ball(222, 104, 8, 'blr')}${ball(112, 142, 17, 'bly')}${ball(204, 156, 22, 'blw')}
+  <polygon points="200,166 208,166 224,240 184,240" fill="url(#blc)"/><rect x="200" y="162" width="8" height="5" rx="1.5" fill="#f6f1e4"/></svg>`;
+}
 function artMafia() {
   // 달 뜬 밤 동네, 창 하나만 붉다
   let stars = '';
